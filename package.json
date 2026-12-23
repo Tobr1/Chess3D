@@ -21,6 +21,7 @@
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
+    "@redis/client": "^6.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/three": "~0.187.0",
     "chess.js": "^1.4.0",

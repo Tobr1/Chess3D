@@ -35,7 +35,7 @@ export function partidasOnline(): Plugin {
   return {
     name: 'partidas-online',
     config(_, { mode }) {
-      env = loadEnv(mode, process.cwd(), ['KV_', 'UPSTASH_']);
+      env = loadEnv(mode, process.cwd(), ['KV_', 'UPSTASH_', 'REDIS_']);
     },
     configureServer: (s) => montar(s.middlewares),
     configurePreviewServer: (s) => montar(s.middlewares),

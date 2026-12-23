@@ -1,4 +1,5 @@
 import type { Color } from '../src/types/index.js';
+import type { Comando } from './redis.js';
 import type { Sala } from './sala.js';
 
 /** Dónde viven las salas. `guardar` sólo escribe si nadie la cambió desde que se leyó. */
@@ -28,24 +29,8 @@ if not a or string.match(a, '^%d+') ~= ARGV[1] then return 0 end
 redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3])
 return 1`;
 
-/** Redis de Upstash por su API REST: funciona desde funciones sin conexión persistente. */
 export class AlmacenRedis implements Almacen {
-  constructor(
-    private url: string,
-    private token: string,
-  ) {}
-
-  private async comando<T>(...args: (string | number)[]): Promise<T> {
-    const r = await fetch(this.url, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${this.token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(args),
-      signal: AbortSignal.timeout(6000),
-    });
-    const d = (await r.json().catch(() => ({}))) as { result?: T; error?: string };
-    if (!r.ok || d.error) throw new Error(`Redis respondió ${r.status}: ${d.error ?? 'sin detalle'}`);
-    return d.result as T;
-  }
+  constructor(private comando: Comando) {}
 
   async leer(id: string) {
     const cruda = await this.comando<(string | null)[]>('MGET', claveSala(id), clavePresente(id, 'a'), clavePresente(id, 'b'));

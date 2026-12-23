@@ -2,6 +2,7 @@ import { randomBytes, randomInt } from 'node:crypto';
 import type { AccionOnline } from '../src/online/protocolo.js';
 import type { Color } from '../src/types/index.js';
 import { AlmacenRedis, type Almacen } from './almacen.js';
+import { porConexion, porHttp } from './redis.js';
 import { aplicar, colorDe, crearSala, ErrorSala, invitacion, limpiarNombre, limpiarRitmo, revisarBandera, unirse, vista, type Sala } from './sala.js';
 
 const LETRAS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz';
@@ -12,11 +13,13 @@ const otro = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const json = (cuerpo: unknown, status = 200) =>
   new Response(JSON.stringify(cuerpo), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 
-/** Lee las claves de Redis. Sirven las que crea la integración de Vercel y las propias de Upstash. */
+/** Base según las claves que haya: las de Upstash (KV_REST_API_*) o la de Redis (REDIS_URL). */
 export function almacenDesdeEntorno(env: Record<string, string | undefined>): Almacen | null {
   const url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
   const token = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
-  return url && token ? new AlmacenRedis(url, token) : null;
+  if (url && token) return new AlmacenRedis(porHttp(url, token));
+  const directa = env.REDIS_URL || env.KV_URL;
+  return directa ? new AlmacenRedis(porConexion(directa)) : null;
 }
 
 /** Lee, modifica y guarda sin pisar cambios simultáneos: si otro guardó antes, se reintenta. */

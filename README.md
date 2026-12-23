@@ -37,8 +37,9 @@ En `npm run dev` y `npm run preview` anda sin configurar nada: las partidas qued
 proceso y se pierden al cerrarlo. Publicado necesita una base Redis:
 
 1. En Vercel, importar el repositorio. `vercel.json` ya indica Vite y la región São Paulo.
-2. En **Storage**, crear una base **Upstash for Redis** y conectarla al proyecto (conviene la región São
-   Paulo). Vercel carga solo `KV_REST_API_URL` y `KV_REST_API_TOKEN`.
+2. En **Storage**, crear una base **Redis** o **Upstash for Redis** y conectarla al proyecto (conviene la
+   región São Paulo). Vercel carga solo las claves: `REDIS_URL` en el primer caso, `KV_REST_API_URL` y
+   `KV_REST_API_TOKEN` en el segundo. Sirve cualquiera de las dos.
 3. Volver a desplegar para que la función tome las variables.
 
 Sin esas variables el resto del juego funciona igual, y el modo online avisa que no está configurado. Para
@@ -166,8 +167,8 @@ FPS caen.
 
 ## Qué no está hecho
 
-- **Online**: no se probó todavía contra una base Upstash real ni desplegado en Vercel (sí con un emulador
-  de Redis y con el compilador de funciones de Vercel). No hay chat, espectadores ni emparejamiento con
+- **Online**: no se probó todavía con la base real de Vercel (sí con servidores Redis de prueba, por red y por
+  REST, y con el compilador de funciones de Vercel). No hay chat, espectadores ni emparejamiento con
   desconocidos.
 - **Sin pruebas en dispositivos móviles reales**; sólo emulación.
 - El paquete JavaScript pesa ~1,8 MB (530 kB comprimido) en un solo archivo; no se dividió en partes.
