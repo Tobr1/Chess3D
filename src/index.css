@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+@import '@fontsource/cinzel/400.css';
+@import '@fontsource/cinzel/600.css';
+@import '@fontsource/cinzel/700.css';
+@import '@fontsource/outfit/300.css';
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/500.css';
+@import '@fontsource/outfit/600.css';
+
+@theme {
+  --color-obsidian: #090b10;
+  --color-night: #101827;
+  --color-gold: #d4af67;
+  --color-gold-soft: #e7c98a;
+  --color-ivory: #f0e6d2;
+  --color-energy: #38bdf8;
+  --color-crimson: #dc2626;
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Outfit', system-ui, 'Segoe UI', sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #05070c;
+  color: #f0e6d2;
+  font-family: var(--font-sans);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  touch-action: none;
+  display: block;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Paneles con borde dorado fino */
+.panel {
+  background: linear-gradient(180deg, rgba(16, 24, 39, 0.92), rgba(9, 11, 16, 0.94));
+  border: 1px solid rgba(212, 175, 103, 0.22);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 103, 0.7), transparent);
+  position: relative;
+}
+.gold-rule::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: #d4af67;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #f6e3b4 0%, #d4af67 48%, #9c7634 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 103, 0.35) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 103, 0.35);
+  border-radius: 3px;
+}
+
+input[type='range'] {
+  accent-color: #d4af67;
+}
+
+:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

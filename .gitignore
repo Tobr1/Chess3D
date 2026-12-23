@@ -1,0 +1,14 @@
+node_modules
+dist
+test-results
+playwright-report
+*.log
+.DS_Store
+capturas
+.vercel
+# Claves: nunca al repo
+.env
+.env.*
+!.env.example
+# Lo copia el postinstall desde el paquete npm
+public/stockfish
